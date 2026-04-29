@@ -1,0 +1,48 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.pnpm-debug.log*
+
+# Frontend Build
+frontend/dist/
+frontend/build/
+
+# Python / ML Sandbox
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+sandbox/model_files/*.pkl
+sandbox/downloads/
+
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Playwright
+backend/videos/
+backend/screenshots/
+backend/test-results/
+
+# Docker
+.dockerignore
+
+# Large Data Files
+*.csv
+*.npy
+sandbox/model_files/
+
