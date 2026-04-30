@@ -14,6 +14,7 @@ const LEVEL = {
   safe:       { color: 'var(--safe)',   Icon: CheckCircle,   label: 'SAFE',       bg: 'var(--safe-dim)' },
   suspicious: { color: 'var(--warn)',   Icon: AlertTriangle, label: 'SUSPICIOUS', bg: 'var(--warn-dim)' },
   malicious:  { color: 'var(--threat)', Icon: XCircle,       label: 'MALICIOUS',  bg: 'var(--threat-dim)' },
+  dangerous:  { color: 'var(--threat)', Icon: XCircle,       label: 'DANGEROUS',  bg: 'var(--threat-dim)' },
 }
 
 // ── Sub-components ────────────────────────────────────────────────────────────
@@ -112,7 +113,8 @@ export default function ReportPage() {
     </div>
   )
 
-  const cfg = LEVEL[R.riskLevel] || LEVEL.safe
+  const normLevel = (R.riskLevel || 'safe').toLowerCase()
+  const cfg = LEVEL[normLevel] || LEVEL.safe
 
   // Network chart
   const netTypes = {}

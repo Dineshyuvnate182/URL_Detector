@@ -5,6 +5,8 @@ import psutil
 from predict import predict_threat
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.common.proxy import Proxy, ProxyType
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
@@ -49,7 +51,10 @@ chrome_options.proxy = proxy
 prefs = {"download.default_directory" : downloads_path}
 chrome_options.add_experimental_option("prefs", prefs)
 
-driver = webdriver.Chrome(options=chrome_options)
+driver = webdriver.Chrome(
+    service=Service(ChromeDriverManager().install()),
+    options=chrome_options
+)
 driver.set_page_load_timeout(20)
 
 try:

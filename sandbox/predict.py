@@ -57,8 +57,11 @@ def extract_features(url: str, html_content: str, redirect_count: int):
     # Boolean flags
     https = 1 if url.startswith("https") else 0
     
-    # abnormal_url heuristic: if domain is wildly different from letters
-    abnormal_url = 1 if len(domain) == 0 or '.' not in domain else 0
+    # abnormal_url heuristic: check for IP-based hosts or missing TLDs
+    # Trusted domains like google.com should never be flagged as abnormal
+    common_tlds = ['.com', '.org', '.net', '.edu', '.gov', '.io']
+    is_common_tld = any(domain.lower().endswith(tld) for tld in common_tlds)
+    abnormal_url = 1 if (len(domain) == 0 or '.' not in domain or (not is_common_tld and len(domain) > 50)) else 0
 
     # having_ip_address heuristic (basic regex check in domain)
     having_ip = 1 if re.match(r"(?:[0-9]{1,3}\.){3}[0-9]{1,3}", domain) else 0
@@ -109,8 +112,8 @@ def predict_threat(url: str, html_content: str, redirects: int) -> dict:
     pred_label = _MODEL.predict(scaled_feats)[0]
 
     # Calculate overall risk percentage (Probabilities of any non-benign class)
-    # The first element probs[0] is usually 'Benign (0)' if sorted correctly. Let's sum the malicious classes.
-    idx_benign = np.where(_MODEL.classes_ == 0)[0][0]
+    # Ensure we are looking at the integer class 0
+    idx_benign = np.where(_MODEL.classes_.astype(int) == 0)[0][0]
     benign_prob = probs[idx_benign]
 
     malicious_prob = 1.0 - benign_prob

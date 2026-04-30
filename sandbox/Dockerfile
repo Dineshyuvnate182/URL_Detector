@@ -11,7 +11,6 @@ RUN apt-get update && apt-get install -y \
     unzip \
     gnupg \
     curl \
-    mitmproxy \
     dos2unix
 
 # Install Google Chrome

@@ -12,7 +12,7 @@ const __dirname = path.dirname(__filename)
 const app = express()
 const PORT = process.env.PORT || 5000
 
-app.use(cors())     
+app.use(cors())
 app.use(express.json())
 app.use('/videos', express.static(path.join(__dirname, '../../videos')))
 
@@ -37,7 +37,7 @@ async function processQueue() {
     const jobId = jobQueue.shift();
     const jobData = jobs.get(jobId);
     if (!jobData) continue;
-    
+
     jobData.status = 'processing';
     jobs.set(jobId, jobData);
     console.log(`[${jobId}] Started processing: ${jobData.url}`);
@@ -46,11 +46,11 @@ async function processQueue() {
       const result = await analyzeUrl(jobData.url)
       const report = { id: jobId, ...result, analyzedAt: new Date().toISOString() }
       reports.set(jobId, report)
-      
+
       jobData.status = 'completed';
       jobData.result = report;
       jobs.set(jobId, jobData);
-      
+
       console.log(`[${jobId}] Done — score: ${result.riskScore} (${result.riskLevel})`)
     } catch (err) {
       console.error(`[${jobId}] Error:`, err.message)
@@ -78,13 +78,13 @@ app.post('/api/analyze', analyzeLimiter, async (req, res) => {
   // Find report with same URL in last hour
   const recentReport = Array.from(reports.values()).find(r => r.url === url && (Date.now() - new Date(r.analyzedAt).getTime() < 3600000));
   if (recentReport) {
-     return res.json({ id: recentReport.id, status: 'completed', report: recentReport });
+    return res.json({ id: recentReport.id, status: 'completed', report: recentReport });
   }
 
   const id = uuid()
   jobs.set(id, { id, url, status: 'pending', createdAt: new Date().toISOString() })
   jobQueue.push(id)
-  
+
   // Kick off queue processing if not running
   processQueue()
 
@@ -124,7 +124,7 @@ app.get('/api/stats', (req, res) => {
   const safe = allReports.filter(r => r.riskLevel.toLowerCase() === 'safe').length
   const suspicious = allReports.filter(r => r.riskLevel.toLowerCase() === 'suspicious').length
   const dangerous = allReports.filter(r => r.riskLevel.toLowerCase() === 'dangerous' || r.riskLevel.toLowerCase() === 'malicious').length
-  
+
   res.json({ total, safe, suspicious, dangerous })
 })
 

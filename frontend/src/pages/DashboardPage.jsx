@@ -7,6 +7,7 @@ import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, BarChart, Bar, XAxis
 const COLORS = {
   safe: 'var(--safe)',
   suspicious: 'var(--warn)',
+  malicious: 'var(--threat)',
   dangerous: 'var(--threat)'
 }
 
@@ -132,7 +133,7 @@ export default function DashboardPage() {
                     <td className="px-4 py-3 font-mono truncate max-w-[200px]" style={{ color: 'var(--text-2)' }}>{h.url}</td>
                     <td className="px-4 py-3">{h.riskScore}%</td>
                     <td className="px-4 py-3">
-                      <span className="tag" style={{ color: COLORS[h.riskLevel] || 'var(--safe)', border: `1px solid ${COLORS[h.riskLevel] || 'var(--safe)'}30` }}>
+                      <span className="tag" style={{ color: COLORS[(h.riskLevel||'safe').toLowerCase()] || 'var(--safe)', border: `1px solid ${COLORS[(h.riskLevel||'safe').toLowerCase()] || 'var(--safe)'}30` }}>
                         {h.riskLevel.toUpperCase()}
                       </span>
                     </td>

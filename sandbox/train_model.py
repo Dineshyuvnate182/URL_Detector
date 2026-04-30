@@ -25,8 +25,15 @@ def train_and_evaluate(X, y, output_dir):
     print(classification_report(y_test, y_pred_lr, zero_division=0))
 
     # 2. Advanced: Random Forest
-    print("\n--- Training Random Forest Classifier ---")
-    rf_clf = RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1)
+    print("\n--- Training Random Forest Classifier (Optimized) ---")
+    rf_clf = RandomForestClassifier(
+        n_estimators=100, 
+        max_depth=15,          # Pruning to reduce size and prevent overfitting
+        min_samples_leaf=5,    # Generalization improvement
+        class_weight='balanced', # Handle unbalanced datasets
+        random_state=42, 
+        n_jobs=-1
+    )
     rf_clf.fit(X_train, y_train)
     y_pred_rf = rf_clf.predict(X_test)
     acc_rf = accuracy_score(y_test, y_pred_rf)

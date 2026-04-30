@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
 
-const COLOR = { safe: '#00e87a', suspicious: '#ffc840', malicious: '#ff3a5c' }
-const LABEL = { safe: 'SAFE', suspicious: 'SUSPICIOUS', malicious: 'MALICIOUS' }
+const COLOR = { safe: '#00e87a', suspicious: '#ffc840', malicious: '#ff3a5c', dangerous: '#ff3a5c' }
+const LABEL = { safe: 'SAFE', suspicious: 'SUSPICIOUS', malicious: 'MALICIOUS', dangerous: 'DANGEROUS' }
 
 export default function RiskGauge({ score = 0, level = 'safe', size = 180 }) {
   const [displayed, setDisplayed] = useState(0)
   const R = 70
   const circ = 2 * Math.PI * R
   const offset = circ - (displayed / 100) * circ
-  const color = COLOR[level] || '#00e87a'
+  const normLevel = (level || 'safe').toLowerCase()
+  const color = COLOR[normLevel] || '#00e87a'
 
   useEffect(() => {
     let frame
@@ -52,7 +53,7 @@ export default function RiskGauge({ score = 0, level = 'safe', size = 180 }) {
 
       <span className="tag font-ui font-700 tracking-widest text-xs"
         style={{ color, background: `${color}18`, border: `1px solid ${color}30` }}>
-        {LABEL[level]}
+        {LABEL[normLevel] || 'SAFE'}
       </span>
     </div>
   )
